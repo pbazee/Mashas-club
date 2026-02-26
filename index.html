@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masha’s Club | Powering Africa’s Creative Future</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .cities-badge {
+            background: var(--primary);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .artist-card {
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .artist-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: grayscale(0.5);
+            transition: var(--transition);
+        }
+
+        .artist-card:hover .artist-img {
+            filter: grayscale(0);
+            transform: scale(1.05);
+        }
+
+        .artist-info {
+            padding: 25px;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #4CC9F0;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--primary);
+            padding: 10px;
+            background: rgba(232, 185, 35, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .ecosystem-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="brand"
+            style="color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px;">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="16" fill="#E8B923" />
+                <path d="M12 10V22L22 16L12 10Z" fill="black" />
+            </svg>
+            Masha’s Club
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="booking.html?tab=studio">Studio</a>
+            <a href="booking.html?tab=artist">Artist</a>
+            <a href="videos.html">Videos</a>
+            <a href="login.html" class="btn btn-primary" style="padding: 8px 20px;">Login</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-content reveal">
+            <div class="cities-badge">NAIROBI • KAMPALA • ACCRA • JOHANNESBURG</div>
+            <h1>Powering Africa’s <span class="text-gold">Creative</span> Future</h1>
+            <p>Premium studios. Instrument rentals. Creator monetization. One platform. Built for the continent.</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="booking.html?tab=studios" class="btn btn-primary">Book Studio</a>
+                <a href="booking.html?tab=artists" class="btn btn-outline">Book Artist</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="services">
+        <div class="section-title reveal">
+            <p class="text-gold">WHAT WE DO</p>
+            <h2>Premium Creator Services</h2>
+        </div>
+        <div class="grid">
+            <div class="card glass reveal">
+                <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=200" class="service-img"
+                    alt="Studio">
+                <h3>Studio Booking</h3>
+                <p class="text-dim">State-of-the-art recording environments with premium acoustics and engineering.</p>
+            </div>
+            <div class="card glass reveal">
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=200" class="service-img"
+                    alt="Instruments">
+                <h3>Instrument Rental</h3>
+                <p class="text-dim">From vintage synths to custom Fender guitars. Professional gear for every session.
+                </p>
+            </div>
+            <div class="card glass reveal">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=200" class="service-img"
+                    alt="Streaming">
+                <h3>Premium Streaming</h3>
+                <p class="text-dim">Exclusive content and live sessions from Africa's most verified creators.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="artists" style="background: rgba(232, 185, 35, 0.02);">
+        <div class="section-title reveal">
+            <p class="text-gold">ON THE PLATFORM</p>
+            <h2>Featured Creators</h2>
+        </div>
+        <div class="grid" id="artist-grid">
+            <!-- Populated from data.js -->
+        </div>
+    </section>
+
+    </div>
+    </section>
+
+    <section id="reserve-vibe" style="padding: 100px 5%; text-align: center; background: rgba(232, 185, 35, 0.05);">
+        <div class="reveal">
+            <h2 style="font-size: 3.5rem; margin-bottom: 20px;">Reserve Your <span class="text-gold">Vibe</span></h2>
+            <p class="text-dim" style="margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Choose your creative path. Whether it's a world-class studio or a collaboration with a signed artist, we
+                pulse with you.</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="booking.html?tab=studios" class="btn btn-primary">Book Studio</a>
+                <a href="booking.html?tab=artists" class="btn btn-outline">Book Artist</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="ecosystem">
+        <div class="section-title reveal">
+            <p class="text-gold">OUR WORLD</p>
+            <h2>Masha’s Group Ecosystem</h2>
+        </div>
+        <div class="ecosystem-grid">
+            <div class="card glass reveal">
+                <h3 class="text-gold">Masha’s Construction</h3>
+                <p class="text-dim">Building the infrastructure of tomorrow with sustainable African materials.</p>
+            </div>
+            <div class="card glass reveal">
+                <h3 class="text-gold">Masha’s Bike</h3>
+                <p class="text-dim">The largest EV two-wheeler logistics network in the East African region.</p>
+            </div>
+            <div class="card glass reveal">
+                <h3 class="text-gold">Masha’s Physical</h3>
+                <p class="text-dim">Next-generation fitness wellness centers across Nairobi and beyond.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="brand text-gold footer-logo">Masha’s Group</div>
+                <p class="text-dim" style="max-width: 300px;">A venture-backed conglomerate fueling innovation across
+                    Africa's most critical industries.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Quick Links</h4>
+                <div class="nav-links"
+                    style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <a href="booking.html?tab=studio" class="text-dim">Book Studio</a>
+                    <a href="booking.html?tab=artist" class="text-dim">Book Artist</a>
+                    <a href="videos.html" class="text-dim">Locked Content</a>
+                    <a href="#" class="text-dim">About Us</a>
+                    <a href="#" class="text-dim">Contact Us</a>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Resources</h4>
+                <div class="nav-links"
+                    style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <a href="#" class="text-dim">Blog</a>
+                    <a href="#" class="text-dim">Careers</a>
+                    <a href="admin.html" class="text-dim">Partner Portal</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Join the Pulse</h4>
+                <p class="text-dim" style="margin-bottom: 15px;">Get exclusive invites to Masha's Club events.</p>
+                <input type="email" placeholder="Email address" class="glass"
+                    style="padding: 12px; width: 100%; color: #fff; margin-bottom: 10px; border-radius: 8px;">
+                <button class="btn btn-primary" style="width: 100%;">Subscribe</button>
+            </div>
+        </div>
+        <div
+            style="text-align: center; padding-top: 40px; border-top: 1px solid var(--glass-border); font-size: 0.8rem; color: var(--text-dim);">
+            &copy; 2024 Masha’s Club. A Masha’s Group Company. Nairobi, Kenya.
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Populate Artists
+        const grid = document.getElementById('artist-grid');
+        MASHA_DATA.artists.forEach(artist => {
+            const card = document.createElement('div');
+            card.className = 'artist-card reveal';
+            card.innerHTML = `
+                <img src="${artist.image}" class="artist-img" alt="${artist.name}">
+                <div class="artist-info">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                        <span class="text-gold" style="font-size: 0.8rem; font-weight: 600;">${artist.genre}</span>
+                        ${artist.verified ? '<span class="verified-badge">✓ Verified</span>' : ''}
+                    </div>
+                    <h3 style="margin-bottom: 10px;">${artist.name}</h3>
+                    <p class="text-dim" style="margin-bottom: 20px; font-size: 0.9rem;">${artist.followers} Followers</p>
+                    <a href="booking.html?tab=artist&action=pay&id=${artist.id}" class="btn btn-outline" style="width: 100%; font-size: 0.8rem;">Book Artist</a>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+
+</html>

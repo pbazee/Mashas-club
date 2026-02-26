@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Session | Masha’s Club</title>
+    <script src="js/auth_guard.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body style="padding-top: 80px;">
+    <nav class="scrolled">
+        <a href="index.html" class="brand"
+            style="color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px;">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="16" fill="#E8B923" />
+                <path d="M12 10V22L22 16L12 10Z" fill="black" />
+            </svg>
+            Masha’s Club
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="booking.html?tab=studio">Studio</a>
+            <a href="booking.html?tab=artist">Artist</a>
+            <a href="videos.html">Videos</a>
+            <a href="login.html" class="btn btn-primary" style="padding: 8px 20px;">Login</a>
+        </div>
+    </nav>
+
+    <div style="padding: 60px 5%;">
+        <div class="reveal">
+            <h1 style="margin-bottom: 20px;">The <span class="text-gold">Showcase</span></h1>
+            <p class="text-dim" style="margin-bottom: 40px; max-width: 600px;">Explore the visuals of Africa's finest
+                creative spaces and world-class talent before you book.</p>
+        </div>
+
+        <!-- Visual Spotlight Showcase -->
+        <div id="visual-showcase" class="reveal" style="margin-bottom: 60px;">
+            <div class="spotlight-container glass"
+                style="position: relative; height: 500px; overflow: hidden; border-radius: 24px;">
+                <div id="spotlight-track"
+                    style="display: flex; transition: transform 0.8s cubic-bezier(0.83, 0, 0.17, 1); height: 100%;">
+                    <!-- Populated via JS -->
+                </div>
+                <div style="position: absolute; bottom: 30px; left: 40px; z-index: 10;">
+                    <h2 id="spotlight-title"
+                        style="font-size: 3rem; margin-bottom: 5px; text-shadow: 0 4px 20px rgba(0,0,0,0.5);">Westlands
+                        Pro Suite</h2>
+                    <p id="spotlight-subtitle" class="text-gold"
+                        style="font-weight: 700; font-size: 1.2rem; margin-bottom: 20px;">PREMIUM
+                        STUDIO SPACE</p>
+                    <button id="spotlight-action" class="btn btn-primary"
+                        style="padding: 15px 40px; font-size: 1.1rem; border-radius: 40px;">Book This Space</button>
+                </div>
+                <div class="spotlight-nav"
+                    style="position: absolute; bottom: 30px; right: 40px; display: flex; gap: 10px; z-index: 10;">
+                    <button class="btn btn-outline"
+                        style="padding: 10px; border-radius: 50%; width: 50px; height: 50px;"
+                        onclick="prevSpotlight()"><i class="fas fa-arrow-left"></i></button>
+                    <button class="btn btn-outline"
+                        style="padding: 10px; border-radius: 50%; width: 50px; height: 50px;"
+                        onclick="nextSpotlight()"><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs reveal">
+            <button id="tab-studio" class="tab-btn active" onclick="switchBookingTab('studio')">Studios</button>
+            <button id="tab-artist" class="tab-btn" onclick="switchBookingTab('artist')">Artists</button>
+        </div>
+
+        <!-- Studio Pane -->
+        <div id="studio-pane" class="booking-grid reveal">
+            <!-- Populated from data.js -->
+        </div>
+
+        <!-- Artist Pane -->
+        <div id="artist-pane" class="booking-grid reveal" style="display: none;">
+            <!-- Populated from data.js -->
+        </div>
+    </div>
+
+    <!-- Booking Modal (Details Selection) -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content glass card">
+            <span class="close-modal" onclick="closeBookingModal()">&times;</span>
+            <div id="modal-body">
+                <!-- Dynamic content (Details & Pricing) -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Gateway Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content glass card" style="max-width: 500px;">
+            <span class="close-modal"
+                onclick="document.getElementById('payment-modal').style.display='none'">&times;</span>
+            <div style="padding: 10px;">
+                <h2 style="margin-bottom: 10px;">Secure <span class="text-gold">Checkout</span></h2>
+                <p class="text-dim" style="margin-bottom: 30px;">Choose your preferred payment method to secure your
+                    session.</p>
+
+                <div id="payment-details-summary" class="glass"
+                    style="padding: 20px; margin-bottom: 30px; border-color: var(--primary);">
+                    <!-- Summary injected here -->
+                </div>
+
+                <div class="payment-methods" style="display: grid; gap: 15px; margin-bottom: 30px;">
+                    <div class="payment-option glass" onclick="selectPayment('mpesa')"
+                        style="padding: 20px; cursor: pointer; display: flex; align-items: center; gap: 15px; border-width: 2px;">
+                        <div
+                            style="width: 40px; height: 40px; background: #4CAF50; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff;">
+                            M</div>
+                        <div>
+                            <div style="font-weight: 700;">M-PESA Express</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);">Pay via STK Push on your phone</div>
+                        </div>
+                    </div>
+                    <div class="payment-option glass" onclick="selectPayment('card')"
+                        style="padding: 20px; cursor: pointer; display: flex; align-items: center; gap: 15px; border-width: 2px;">
+                        <div
+                            style="width: 40px; height: 40px; background: #F79E1B; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff;">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700;">Credit / Debit Card</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);">Visa, Mastercard, American Express
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="payment-processing" style="display: none; text-align: center; padding: 20px;">
+                    <div class="loader" style="margin: 0 auto 20px;"></div>
+                    <p class="text-gold" style="font-weight: 700; font-size: 1.1rem;">Verifying Transaction...</p>
+                </div>
+
+                <button id="pay-now-btn" class="btn btn-primary" style="width: 100%;" onclick="processPayment()">Secure
+                    My Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content glass card" style="text-align: center; padding: 40px;">
+            <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+            <h2 style="margin-bottom: 10px;">Booking Confirmed!</h2>
+            <p class="text-dim" style="margin-bottom: 30px;">Your creative session has been scheduled. Check your
+                dashboard for details.</p>
+            <a href="dashboard.html" class="btn btn-primary">Go to Dashboard</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="brand text-gold footer-logo">Masha’s Group</div>
+                <p class="text-dim" style="max-width: 300px;">A venture-backed conglomerate fueling innovation across
+                    Africa's most critical industries.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Quick Links</h4>
+                <div class="nav-links"
+                    style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <a href="booking.html?tab=studio" class="text-dim">Book Studio</a>
+                    <a href="booking.html?tab=artist" class="text-dim">Book Artist</a>
+                    <a href="videos.html" class="text-dim">Locked Content</a>
+                    <a href="#" class="text-dim">About Us</a>
+                    <a href="#" class="text-dim">Contact Us</a>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Resources</h4>
+                <div class="nav-links"
+                    style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <a href="#" class="text-dim">Blog</a>
+                    <a href="#" class="text-dim">Careers</a>
+                    <a href="admin.html" class="text-dim">Partner Portal</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Join the Pulse</h4>
+                <p class="text-dim" style="margin-bottom: 15px;">Get exclusive invites to Masha's Club events.</p>
+                <input type="email" placeholder="Email address" class="glass"
+                    style="padding: 12px; width: 100%; color: #fff; margin-bottom: 10px; border-radius: 8px;">
+                <button class="btn btn-primary" style="width: 100%;">Subscribe</button>
+            </div>
+        </div>
+        <div
+            style="text-align: center; padding-top: 40px; border-top: 1px solid var(--glass-border); font-size: 0.8rem; color: var(--text-dim);">
+            &copy; 2024 Masha’s Club. A Masha’s Group Company. Nairobi, Kenya.
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check for auto-open modal after login
+            const params = new URLSearchParams(window.location.search);
+            const autoOpenType = params.get('openModal');
+            const autoOpenId = params.get('id');
+
+            if (autoOpenType && autoOpenId) {
+                setTimeout(() => {
+                    openBookingModal(autoOpenType, autoOpenId);
+                }, 500);
+            }
+        });
+        let currentSpotlightIndex = 0;
+        let spotlightItems = [];
+
+        function updateSpotlight() {
+            const track = document.getElementById('spotlight-track');
+            const title = document.getElementById('spotlight-title');
+            const subtitle = document.getElementById('spotlight-subtitle');
+            const actionBtn = document.getElementById('spotlight-action');
+
+            if (!track || spotlightItems.length === 0) return;
+
+            const current = spotlightItems[currentSpotlightIndex];
+            track.style.transform = `translateX(-${currentSpotlightIndex * 100}%)`;
+            title.innerText = current.name;
+            subtitle.innerText = current.type === 'studio' ? 'PREMIUM STUDIO SPACE' : 'FEATURED ARTIST';
+
+            if (actionBtn) {
+                actionBtn.innerText = current.type === 'studio' ? 'Book This Space' : 'Book Artist';
+                actionBtn.onclick = () => openBookingModal(current.type, current.id);
+            }
+
+            // Fade effect for text
+            title.style.opacity = '0';
+            subtitle.style.opacity = '0';
+            if (actionBtn) actionBtn.style.opacity = '0';
+            setTimeout(() => {
+                title.style.opacity = '1';
+                subtitle.style.opacity = '1';
+                if (actionBtn) actionBtn.style.opacity = '1';
+                title.style.transition = 'opacity 0.5s ease';
+                subtitle.style.transition = 'opacity 0.5s ease';
+                if (actionBtn) actionBtn.style.transition = 'opacity 0.5s ease';
+            }, 50);
+        }
+
+        function nextSpotlight() {
+            currentSpotlightIndex = (currentSpotlightIndex + 1) % spotlightItems.length;
+            updateSpotlight();
+        }
+
+        function prevSpotlight() {
+            currentSpotlightIndex = (currentSpotlightIndex - 1 + spotlightItems.length) % spotlightItems.length;
+            updateSpotlight();
+        }
+
+        function initBooking() {
+            const studioPane = document.getElementById('studio-pane');
+            const artistPane = document.getElementById('artist-pane');
+            const spotlightTrack = document.getElementById('spotlight-track');
+
+            // Populate Studios
+            MASHA_DATA.studios.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'studio-card reveal';
+                card.style.cursor = 'pointer';
+                card.onclick = () => openBookingModal('studio', s.id);
+                card.innerHTML = `
+                    <img src="${s.image}" class="studio-img" alt="${s.name}">
+                    <div class="studio-content">
+                        <h3 style="margin-bottom: 5px;">${s.name}</h3>
+                        <p class="text-dim" style="font-size: 0.9rem; margin-bottom: 15px;">
+                            <i class="fas fa-location-dot"></i> ${s.location} • KES ${s.rate.toLocaleString()}/hr
+                        </p>
+                        <button class="btn btn-primary" style="width: 100%;">Book Now</button>
+                    </div>
+                `;
+                studioPane.appendChild(card);
+            });
+
+            // Populate Artists
+            MASHA_DATA.artists.forEach(a => {
+                const card = document.createElement('div');
+                card.className = 'artist-booking-card reveal';
+                card.style.cursor = 'pointer';
+                card.onclick = () => openBookingModal('artist', a.id);
+                card.innerHTML = `
+                    <div style="position: relative;">
+                        <img src="${a.image}" class="artist-booking-img" alt="${a.name}">
+                        <div class="badge ${a.availability === 'Fully booked' ? 'badge-booked' : 'badge-available'}" style="position: absolute; top: 15px; right: 15px;">
+                            ${a.availability}
+                        </div>
+                    </div>
+                    <div class="artist-meta">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                            <span class="text-gold" style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">${a.genre}</span>
+                            ${a.verified ? '<span style="color: #4CC9F0; font-size: 0.8rem;">✓ Verified</span>' : ''}
+                        </div>
+                        <h3 style="margin-bottom: 10px;">${a.name}</h3>
+                        <p class="text-dim" style="font-size: 0.9rem; margin-bottom: 15px; line-height: 1.4;">${a.bio}</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <span class="text-dim" style="font-size: 0.8rem;">Session Charge:</span>
+                            <span style="font-weight: 700;">KES ${a.hourlyRate.toLocaleString()}</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">Book Artist</button>
+                    </div>
+                `;
+                artistPane.appendChild(card);
+            });
+
+            // Set up initial spotlight (Studios)
+            spotlightItems = MASHA_DATA.studios.map(s => ({ ...s, type: 'studio' }));
+            spotlightItems.forEach(item => {
+                const slide = document.createElement('div');
+                slide.className = 'spotlight-slide';
+                slide.innerHTML = `<img src="${item.image}" alt="${item.name}">`;
+                spotlightTrack.appendChild(slide);
+            });
+            updateSpotlight();
+
+            // Handle Tab from URL
+            const params = new URLSearchParams(window.location.search);
+            const tab = params.get('tab');
+            const action = params.get('action');
+            const id = params.get('id');
+
+            if (tab === 'artists' || tab === 'artist') {
+                switchBookingTab('artist');
+            } else if (tab === 'studios' || tab === 'studio') {
+                switchBookingTab('studio');
+            }
+
+            // Auto-trigger Payment if action=pay is present
+            if (action === 'pay' && id) {
+                const type = (tab === 'artists' || tab === 'artist') ? 'artist' : 'studio';
+                setTimeout(() => {
+                    openBookingModal(type, id);
+                    // Pass a small delay before triggering payment to ensure modal is ready
+                    setTimeout(() => {
+                        window.confirmFinalBooking();
+                    }, 500);
+                }, 500);
+            }
+        }
+
+        // Global override for switchBookingTab to update spotlight
+        const originalSwitchTab = window.switchBookingTab;
+        window.switchBookingTab = function (tab) {
+            if (typeof switchBookingTabLocal === 'function') {
+                switchBookingTabLocal(tab);
+            } else {
+                // Fallback to shared logic but update spotlight here
+                const isArtist = tab === 'artist' || tab === 'artists';
+                const spotlightTrack = document.getElementById('spotlight-track');
+                if (spotlightTrack) {
+                    spotlightTrack.innerHTML = '';
+                    spotlightItems = isArtist
+                        ? MASHA_DATA.artists.map(a => ({ ...a, type: 'artist' }))
+                        : MASHA_DATA.studios.map(s => ({ ...s, type: 'studio' }));
+
+                    spotlightItems.forEach(item => {
+                        const slide = document.createElement('div');
+                        slide.className = 'spotlight-slide';
+                        slide.innerHTML = `<img src="${item.image}" alt="${item.name}">`;
+                        spotlightTrack.appendChild(slide);
+                    });
+                    currentSpotlightIndex = 0;
+                    updateSpotlight();
+                }
+                const studioGrid = document.getElementById('studio-pane');
+                const artistGrid = document.getElementById('artist-pane');
+                const btnStudio = document.getElementById('tab-studio');
+                const btnArtist = document.getElementById('tab-artist');
+
+                if (studioGrid && artistGrid) {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    if (!isArtist) {
+                        studioGrid.style.display = 'grid';
+                        artistGrid.style.display = 'none';
+                        if (btnStudio) btnStudio.classList.add('active');
+                    } else {
+                        studioGrid.style.display = 'none';
+                        artistGrid.style.display = 'grid';
+                        if (btnArtist) btnArtist.classList.add('active');
+                    }
+                }
+            }
+        };
+
+        // Payment Logic
+        let selectedPaymentMethod = null;
+        let currentBookingData = null;
+
+        function selectPayment(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.style.borderColor = 'var(--glass-border)';
+                opt.classList.remove('active');
+            });
+            event.currentTarget.style.borderColor = 'var(--primary)';
+            event.currentTarget.classList.add('active');
+        }
+
+        function openPaymentModal(data) {
+            currentBookingData = data;
+            const modal = document.getElementById('payment-modal');
+            const summary = document.getElementById('payment-details-summary');
+
+            summary.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span class="text-dim">Booking:</span>
+                    <span style="font-weight: 700;">${data.name}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span class="text-dim">Total Amount:</span>
+                    <span class="text-gold" style="font-weight: 700; font-size: 1.2rem;">KES ${data.total.toLocaleString()}</span>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+            document.getElementById('booking-modal').style.display = 'none';
+        }
+
+        function processPayment() {
+            if (!selectedPaymentMethod) {
+                alert('Please select a payment method first.');
+                return;
+            }
+
+            const btn = document.getElementById('pay-now-btn');
+            const loader = document.getElementById('payment-processing');
+            const methods = document.querySelector('.payment-methods');
+
+            btn.style.display = 'none';
+            methods.style.display = 'none';
+            loader.style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('payment-modal').style.display = 'none';
+                triggerConfetti();
+                document.getElementById('success-modal').style.display = 'flex';
+
+                // Reset UI for next time
+                setTimeout(() => {
+                    btn.style.display = 'block';
+                    methods.style.display = 'grid';
+                    loader.style.display = 'none';
+                    selectedPaymentMethod = null;
+                    document.querySelectorAll('.payment-option').forEach(opt => {
+                        opt.style.borderColor = 'var(--glass-border)';
+                        opt.classList.remove('active');
+                    });
+                }, 1000);
+            }, 2000);
+        }
+
+        // Override confirmFinalBooking to move to payment
+        window.confirmFinalBooking = function (name) {
+            const totalEl = document.getElementById('modal-total');
+            const total = totalEl ? parseInt(totalEl.innerText.replace(/[^0-9]/g, '')) : 0;
+
+            openPaymentModal({
+                name: name || document.querySelector('#modal-body h3')?.innerText || 'Session Booking',
+                total: total || 4500
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', initBooking);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Masha’s Club</title>
+    <script src="js/auth_guard.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .admin-sidebar {
+            width: 280px;
+            background: #050505;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 40px 20px;
+            border-right: 1px solid var(--glass-border);
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 40px;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            height: 200px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .bar {
+            flex: 1;
+            background: var(--primary);
+            border-radius: 4px 4px 0 0;
+            transition: height 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .bar:hover {
+            filter: brightness(1.2);
+        }
+
+        .bar::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            white-space: nowrap;
+        }
+
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .action-card {
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .action-card:hover {
+            border-color: var(--primary);
+            background: rgba(232, 185, 35, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .action-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .management-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .management-table th,
+        .management-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .management-table th {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-delete {
+            color: #ff4c4c;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-delete:hover {
+            opacity: 0.7;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 1024px) {
+            .admin-sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .quick-actions-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body style="padding: 0;">
+    <nav class="scrolled" style="margin-left: 280px; width: calc(100% - 280px);">
+        <a href="index.html" class="brand"
+            style="color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px;">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="16" fill="#E8B923" />
+                <path d="M12 10V22L22 16L12 10Z" fill="black" />
+            </svg>
+            Masha’s Club
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="booking.html?tab=studio">Studio</a>
+            <a href="booking.html?tab=artist">Artist</a>
+            <a href="videos.html">Videos</a>
+            <a href="login.html" class="btn btn-primary" style="padding: 8px 20px;">Login</a>
+        </div>
+    </nav>
+
+    <div class="admin-sidebar">
+        <a href="index.html" class="brand"
+            style="color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px; margin-bottom: 60px;">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="16" fill="#E8B923" />
+                <path d="M12 10V22L22 16L12 10Z" fill="black" />
+            </svg>
+            Partner Hub
+        </a>
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <a href="#" class="btn btn-primary" style="justify-content: flex-start;">Dashboard</a>
+            <a href="#" class="btn btn-outline"
+                style="justify-content: flex-start; border: none; color: var(--text-dim);">Analytics</a>
+            <a href="#" class="btn btn-outline"
+                style="justify-content: flex-start; border: none; color: var(--text-dim);">Revenue</a>
+            <a href="#" class="btn btn-outline"
+                style="justify-content: flex-start; border: none; color: var(--text-dim);">Artist Relations</a>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <div>
+                <h1 style="font-size: 2rem;">Platform Overview</h1>
+                <p class="text-dim">Masha’s Group Internal Monitoring</p>
+            </div>
+            <div class="glass" style="padding: 10px 20px; border-radius: 40px; border-color: var(--primary);">
+                <span style="color: #4CAF50;">●</span> System Online
+            </div>
+        </header>
+
+        <div class="quick-actions-grid">
+            <div class="card glass action-card reveal" onclick="openAdminModal('add-studio')">
+                <div class="action-icon">🏢</div>
+                <h4 style="font-size: 0.9rem;">Add Studio</h4>
+            </div>
+            <div class="card glass action-card reveal" onclick="openAdminModal('add-artist')">
+                <div class="action-icon">👨‍🎤</div>
+                <h4 style="font-size: 0.9rem;">Add Artist</h4>
+            </div>
+            <div class="card glass action-card reveal" onclick="scrollToSection('manage-studios')">
+                <div class="action-icon">❌</div>
+                <h4 style="font-size: 0.9rem;">Manage Studios</h4>
+            </div>
+            <div class="card glass action-card reveal" onclick="scrollToSection('manage-artists')">
+                <div class="action-icon">🗑️</div>
+                <h4 style="font-size: 0.9rem;">Manage Artists</h4>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card glass reveal">
+                <p class="text-dim">Gross Revenue (YTD)</p>
+                <h2 style="font-size: 2.5rem; margin: 10px 0;">KES <span id="admin-revenue">0</span></h2>
+                <p style="color: #4CAF50; font-size: 0.9rem;">+14.2% from last month</p>
+            </div>
+            <div class="card glass reveal">
+                <p class="text-dim">Active Creators</p>
+                <h2 style="font-size: 2.5rem; margin: 10px 0;"><span id="admin-users">0</span></h2>
+                <p class="text-gold" style="font-size: 0.9rem;">Top 5% of African SaaS</p>
+            </div>
+            <div class="card glass reveal">
+                <p class="text-dim">Bookings (Today)</p>
+                <h2 style="font-size: 2.5rem; margin: 10px 0;"><span id="admin-bookings">0</span></h2>
+                <p class="text-dim" style="font-size: 0.9rem;">Target: 30 sessions</p>
+            </div>
+        </div>
+
+        <div class="card glass reveal" style="margin-top: 40px;">
+            <h3 style="margin-bottom: 20px;">Monthly Booking Growth</h3>
+            <div class="bar-chart">
+                <div class="bar" style="height: 0;" data-target="40%" data-label="Jan"></div>
+                <div class="bar" style="height: 0;" data-target="55%" data-label="Feb"></div>
+                <div class="bar" style="height: 0;" data-target="45%" data-label="Mar"></div>
+                <div class="bar" style="height: 0;" data-target="70%" data-label="Apr"></div>
+                <div class="bar" style="height: 0;" data-target="60%" data-label="May"></div>
+                <div class="bar" style="height: 0;" data-target="85%" data-label="Jun"></div>
+                <div class="bar" style="height: 0;" data-target="95%" data-label="Jul"></div>
+            </div>
+        </div>
+
+        <div id="manage-studios" class="card glass reveal" style="margin-top: 40px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Studio Inventory</h3>
+                <button class="btn btn-outline" style="font-size: 0.8rem;" onclick="openAdminModal('add-studio')">+ New
+                    Studio</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="management-table">
+                    <thead>
+                        <tr>
+                            <th>Studio Name</th>
+                            <th>Location</th>
+                            <th>Rate (KES)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-studio-list">
+                        <!-- Populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="manage-artists" class="card glass reveal" style="margin-top: 40px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Artist Roster</h3>
+                <button class="btn btn-outline" style="font-size: 0.8rem;" onclick="openAdminModal('add-artist')">+ New
+                    Artist</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="management-table">
+                    <thead>
+                        <tr>
+                            <th>Artist Name</th>
+                            <th>Genre</th>
+                            <th>Followers</th>
+                            <th>Availability</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-artist-list">
+                        <!-- Populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="margin-top: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+            <div class="card glass reveal">
+                <h3 style="margin-bottom: 20px;">Top Creators</h3>
+                <div id="top-artists">
+                    <!-- Data populated -->
+                </div>
+            </div>
+            <div class="card glass reveal">
+                <h3 style="margin-bottom: 20px;">System Health</h3>
+                <p class="text-dim" style="margin-bottom: 10px;">Payment Gateway: <span
+                        class="text-gold">Operational</span></p>
+                <p class="text-dim" style="margin-bottom: 10px;">Cloud Infrastructure: <span class="text-gold">99.9%
+                        Uptime</span></p>
+                <p class="text-dim">CDN Delivery: <span class="text-gold">Nairobi Edge</span></p>
+            </div>
+        </div>
+
+        <footer
+            style="margin-top: 80px; padding: 60px 0 0; background: transparent; border-top: 1px solid var(--glass-border);">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand text-gold footer-logo">Masha’s Group</div>
+                    <p class="text-dim" style="max-width: 300px;">A venture-backed conglomerate fueling innovation
+                        across Africa's most critical industries.</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 20px;">Quick Links</h4>
+                    <div class="nav-links"
+                        style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+                        <a href="booking.html?tab=studio" class="text-dim">Book Studio</a>
+                        <a href="booking.html?tab=artist" class="text-dim">Book Artist</a>
+                        <a href="videos.html" class="text-dim">Locked Content</a>
+                        <a href="#" class="text-dim">About Us</a>
+                        <a href="#" class="text-dim">Contact Us</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 20px;">Resources</h4>
+                    <div class="nav-links"
+                        style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+                        <a href="#" class="text-dim">Blog</a>
+                        <a href="#" class="text-dim">Careers</a>
+                        <a href="admin.html" class="text-dim">Partner Portal</a>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="text-align: center; padding: 40px 0; border-top: 1px solid var(--glass-border); font-size: 0.8rem; color: var(--text-dim);">
+                &copy; 2024 Masha’s Club. Internal Partner Portal.
+            </div>
+        </footer>
+    </main>
+
+    <!-- Admin Form Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content glass card" style="max-width: 500px;">
+            <span class="close-modal" onclick="closeAdminModal()">&times;</span>
+            <div id="admin-modal-content">
+                <!-- Dynamic form injected -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const admin = MASHA_DATA.admin;
+            const session = JSON.parse(localStorage.getItem('masha_session') || '{}');
+            if (session.name) {
+                document.querySelector('h1').innerText = `Welcome, ${session.name}`;
+            }
+
+            // Populating Top Creators
+            const artistContainer = document.getElementById('top-artists');
+            MASHA_DATA.artists.slice(0, 3).forEach(a => {
+                const div = document.createElement('div');
+                div.style.padding = '15px 0';
+                div.style.borderBottom = '1px solid var(--glass-border)';
+                div.style.display = 'flex';
+                div.style.justifyContent = 'space-between';
+                div.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <img src="${a.image}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+                        <span>${a.name}</span>
+                    </div>
+                    <span class="text-gold">${a.followers} fans</span>
+                `;
+                artistContainer.appendChild(div);
+            });
+
+            // Animating Stats
+            setTimeout(() => {
+                animateCounter('admin-revenue', admin.totalRevenue);
+                animateCounter('admin-users', admin.activeUsers);
+                animateCounter('admin-bookings', admin.bookingsToday);
+
+                // Animate bars
+                document.querySelectorAll('.bar').forEach(bar => {
+                    bar.style.height = bar.getAttribute('data-target');
+                });
+            }, 500);
+
+            // Populate Management Tables
+            renderAdminInventory();
+        });
+
+        function renderAdminInventory() {
+            const studioBody = document.getElementById('admin-studio-list');
+            const artistBody = document.getElementById('admin-artist-list');
+
+            studioBody.innerHTML = '';
+            artistBody.innerHTML = '';
+
+            MASHA_DATA.studios.forEach(s => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: 600;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <img src="${s.image}" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover; border: 1px solid var(--glass-border);">
+                            ${s.name}
+                        </div>
+                    </td>
+                    <td class="text-dim">${s.location}</td>
+                    <td>${s.rate.toLocaleString()}</td>
+                    <td><span class="badge badge-available">Live</span></td>
+                    <td>
+                        <button class="btn-delete" onclick="removeItem('studio', ${s.id}, '${s.name}')">
+                            <i class="fas fa-trash-can"></i>
+                        </button>
+                    </td>
+                `;
+                studioBody.appendChild(tr);
+            });
+
+            MASHA_DATA.artists.forEach(a => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: 600;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <img src="${a.image}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid var(--glass-border);">
+                            ${a.name}
+                        </div>
+                    </td>
+                    <td class="text-dim">${a.genre}</td>
+                    <td>${a.followers}</td>
+                    <td><span class="badge ${a.availability === 'Fully booked' ? 'badge-booked' : 'badge-available'}">${a.availability}</span></td>
+                    <td>
+                        <button class="btn-delete" onclick="removeItem('artist', ${a.id}, '${a.name}')">
+                            <i class="fas fa-trash-can"></i>
+                        </button>
+                    </td>
+                `;
+                artistBody.appendChild(tr);
+            });
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openAdminModal(type) {
+            const modal = document.getElementById('admin-modal');
+            const content = document.getElementById('admin-modal-content');
+            const isStudio = type === 'add-studio';
+
+            content.innerHTML = `
+                <h2 style="margin-bottom: 25px;">${isStudio ? 'Add New Studio' : 'Onboard New Artist'}</h2>
+                <form onsubmit="handleAdminAction(event, '${type}')">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 8px;">${isStudio ? 'Studio Name' : 'Artist Name'}</label>
+                        <input type="text" class="glass" style="width: 100%; padding: 12px; color: white;" required>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 8px;">${isStudio ? 'Location' : 'Genre'}</label>
+                        <input type="text" class="glass" style="width: 100%; padding: 12px; color: white;" required>
+                    </div>
+                    <div style="margin-bottom: 30px;">
+                        <label style="display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 8px;">${isStudio ? 'Hourly Rate (KES)' : 'Follower Count'}</label>
+                        <input type="number" class="glass" style="width: 100%; padding: 12px; color: white;" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Complete Action</button>
+                </form>
+            `;
+            modal.style.display = 'flex';
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').style.display = 'none';
+        }
+
+        function handleAdminAction(e, type) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerText = 'Processing...';
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                closeAdminModal();
+                showToast(`Successfully added ${type === 'add-studio' ? 'studio' : 'artist'}!`);
+                triggerConfetti();
+            }, 1000);
+        }
+
+        function removeItem(type, id, name) {
+            if (confirm(`Are you sure you want to remove ${name} from the platform?`)) {
+                showToast(`Removed ${type}: ${name}`);
+                event.target.closest('tr').style.opacity = '0.3';
+                event.target.closest('tr').style.pointerEvents = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>

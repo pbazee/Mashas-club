@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Masha’s Club</title>
+    <script src="js/auth_guard.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 3.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .booking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .booking-item:last-child {
+            border: none;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body style="padding-top: 80px;">
+
+    <nav class="scrolled">
+        <a href="index.html" class="brand"
+            style="color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px;">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="16" fill="#E8B923" />
+                <path d="M12 10V22L22 16L12 10Z" fill="black" />
+            </svg>
+            Masha’s Club
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="booking.html?tab=studio">Studio</a>
+            <a href="booking.html?tab=artist">Artist</a>
+            <a href="videos.html">Videos</a>
+            <a href="login.html" class="btn btn-primary" style="padding: 8px 20px;">Login</a>
+        </div>
+    </nav>
+
+    <div style="padding: 40px 5%;">
+        <div class="reveal">
+            <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Karibu, <span id="user-name">Masha</span></h1>
+            <p class="text-dim">Your creative heartbeat is at 100% capacity today.</p>
+        </div>
+
+        <div class="grid" style="margin-top: 40px;">
+            <div class="card glass stat-card reveal">
+                <p class="text-dim">Wallet Balance</p>
+                <div class="stat-value">KES <span id="wallet-balance">0</span></div>
+                <button class="btn btn-primary" style="margin-top: 15px;">Top Up Wallet</button>
+            </div>
+            <div class="card glass stat-card reveal">
+                <p class="text-dim">Loyalty Points</p>
+                <div class="stat-value"><span id="loyalty-points">0</span></div>
+                <p class="text-gold" style="font-size: 0.9rem; font-weight: 600;">PLATINUM STATUS</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card glass reveal">
+                <h3 style="margin-bottom: 25px;">Recent Studio Sessions</h3>
+                <div id="booking-list">
+                    <!-- Populated from data.js -->
+                </div>
+            </div>
+            <div class="card glass reveal">
+                <h3 style="margin-bottom: 25px;">Daily Inspiration</h3>
+                <div class="glass" style="padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                    <p style="font-style: italic; color: var(--text-dim);">"The future of African music isn't just in
+                        the sound, it's in the ownership."</p>
+                    <p style="margin-top: 10px; font-weight: 600;">— Bien Aime</p>
+                </div>
+                <a href="videos.html" class="btn btn-outline" style="width: 100%;">Watch Masterclasses</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="brand text-gold footer-logo">Masha’s Group</div>
+                <p class="text-dim" style="max-width: 300px;">A venture-backed conglomerate fueling innovation across
+                    Africa's most critical industries.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Quick Links</h4>
+                <div class="nav-links"
+                    style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <a href="booking.html?tab=studio" class="text-dim">Book Studio</a>
+                    <a href="booking.html?tab=artist" class="text-dim">Book Artist</a>
+                    <a href="videos.html" class="text-dim">Locked Content</a>
+                    <a href="#" class="text-dim">About Us</a>
+                    <a href="#" class="text-dim">Contact Us</a>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Resources</h4>
+                <div class="nav-links"
+                    style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+                    <a href="#" class="text-dim">Blog</a>
+                    <a href="#" class="text-dim">Careers</a>
+                    <a href="admin.html" class="text-dim">Partner Portal</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Join the Pulse</h4>
+                <p class="text-dim" style="margin-bottom: 15px;">Get exclusive invites to Masha's Club events.</p>
+                <input type="email" placeholder="Email address" class="glass"
+                    style="padding: 12px; width: 100%; color: #fff; margin-bottom: 10px; border-radius: 8px;">
+                <button class="btn btn-primary" style="width: 100%;">Subscribe</button>
+            </div>
+        </div>
+        <div
+            style="text-align: center; padding-top: 40px; border-top: 1px solid var(--glass-border); font-size: 0.8rem; color: var(--text-dim);">
+            &copy; 2024 Masha’s Club. A Masha’s Group Company. Nairobi, Kenya.
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const session = JSON.parse(localStorage.getItem('masha_session') || '{}');
+            const user = MASHA_DATA.user;
+            document.getElementById('user-name').innerText = session.name || user.name;
+
+            // Populating bookings
+            const list = document.getElementById('booking-list');
+            user.recentBookings.forEach(booking => {
+                const item = document.createElement('div');
+                item.className = 'booking-item';
+                item.innerHTML = `
+                    <div>
+                        <div style="font-weight: 600;">${booking.studio}</div>
+                        <div class="text-dim" style="font-size: 0.85rem;">${booking.date}</div>
+                    </div>
+                    <div class="text-gold" style="font-weight: 700;">KES ${booking.amount.toLocaleString()}</div>
+                `;
+                list.appendChild(item);
+            });
+
+            // Animated Counters
+            setTimeout(() => {
+                animateCounter('wallet-balance', user.wallet);
+                animateCounter('loyalty-points', user.loyalty);
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>
